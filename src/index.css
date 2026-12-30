@@ -234,8 +234,8 @@ header {
 }
 
 .card-hover-lift:hover {
-  transform: translateY(-3px) scale(1.004);
-  box-shadow: 0 14px 28px -4px rgba(15, 23, 42, 0.09), 0 4px 8px -2px rgba(15, 23, 42, 0.04);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -8px rgba(15, 23, 42, 0.12);
 }
 
 .card-hover-lift:active {
@@ -249,3 +249,12 @@ header {
     transition-duration: 0.01ms !important;
   }
 }
+
+::selection { background: #a7f3d0; color: #064e3b; }
+input, textarea { caret-color: #047857; }
+
+/* Navegação compacta com rolagem visível em telas pequenas. */
+.nav-scroll { scrollbar-width: thin; scrollbar-color: #94a3b8 transparent; overscroll-behavior-x: contain; }
+.nav-scroll::-webkit-scrollbar { height: 3px; }
+.nav-scroll::-webkit-scrollbar-track { background: transparent; }
+.nav-scroll::-webkit-scrollbar-thumb { background: #94a3b8; }

@@ -1,0 +1,21 @@
+﻿import 'fake-indexeddb/auto';
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { webcrypto } from 'node:crypto';
+import { createLocalListing, subscribeLocalListings, openLocalConversation, subscribeLocalConversations, subscribeLocalMessages, sendLocalMessage } from '../src/services/shrimpMarketLocal.js';
+if (!globalThis.crypto) globalThis.crypto = webcrypto;
+const once = fn => new Promise((resolve, reject) => { const off = fn(value => { off(); resolve(value); }, reject); });
+test('conversas locais sao separadas por interessado e recusam terceiros', async () => {
+  const owner = { uid: 'owner', emailVerified: true }, buyer = { uid: 'buyer', emailVerified: true }, other = { uid: 'other', emailVerified: true };
+  await createLocalListing({ kind: 'sell', name: 'Fazenda', city: 'Aracaju', state: 'SE', phone: '(79) 99999-9999', quantityKg: '30', weightG: '30', details: '', consent: true }, owner);
+  const [listing] = await once((next, error) => subscribeLocalListings(owner.uid, next, error));
+  const id = await openLocalConversation(listing.id, buyer);
+  assert.equal(await openLocalConversation(listing.id, buyer), id);
+  assert.notEqual(await openLocalConversation(listing.id, other), id);
+  await assert.rejects(sendLocalMessage(id, other, 'intruso'));
+  await sendLocalMessage(id, buyer, 'Qual o prazo?');
+  await sendLocalMessage(id, owner, 'Amanha.');
+  const messages = await once((next, error) => subscribeLocalMessages(id, owner.uid, next, error));
+  assert.deepEqual(messages.map(m => m.text), ['Qual o prazo?', 'Amanha.']);
+  assert.equal((await once((next, error) => subscribeLocalConversations(buyer.uid, next, error))).length, 1);
+});

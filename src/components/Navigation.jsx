@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { House, Waves, Activity, Droplets, Calculator, ShieldAlert, Store, Settings, ClipboardList, PlusCircle, X, UserRound } from 'lucide-react';
+import { House, Waves, Activity, Droplets, Calculator, ShieldAlert, Store, Settings, ClipboardList, PlusCircle, X, UserRound, Handshake } from 'lucide-react';
 
 export default function Navigation({ activeTab, setActiveTab, professional = false }) {
   const [expanded, setExpanded] = useState(false);
@@ -7,7 +7,7 @@ export default function Navigation({ activeTab, setActiveTab, professional = fal
     { id:'dashboard', label:'Painel', icon:House }, { id:'viveiros', label:'Viveiros', icon:Waves },
     { id:'biometria', label:'Biometria', icon:Activity }, { id:'agua', label:'Água', icon:Droplets },
     { id:'calculadoras', label:'Cálculos', icon:Calculator }, { id:'sanidade', label:'Sanidade & BPM', icon:ShieldAlert },
-    { id:'mercado', label:'Onde Comprar', icon:Store }, { id:'backup', label:'Ajustes', icon:Settings },
+    { id:'camarao', label:'Comprar e vender camar\u00e3o', icon:Handshake }, { id:'mercado', label:'Onde Comprar', icon:Store }, { id:'backup', label:'Ajustes', icon:Settings },
   ];
   const tabs = professional ? [{ id:'visitas', label:'Área técnica', icon:ClipboardList }, { id:'dashboard', label:'Minha produção', icon:Waves }, ...producerTabs.slice(4)] : producerTabs;
   function navigate(id) { setExpanded(false); setActiveTab(id); }

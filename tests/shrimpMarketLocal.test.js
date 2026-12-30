@@ -1,0 +1,20 @@
+﻿import 'fake-indexeddb/auto';
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { webcrypto } from 'node:crypto';
+import { createLocalListing, subscribeLocalListings, closeLocalListing, deleteLocalListing } from '../src/services/shrimpMarketLocal.js';
+if (!globalThis.crypto) globalThis.crypto = webcrypto;
+const form = { kind: 'buy', name: 'Restaurante', city: 'Aracaju', state: 'SE', phone: '(79) 99999-9999', quantityKg: '30', weightG: '30', details: '', consent: true };
+const rows = uid => new Promise((resolve, reject) => { const unsub = subscribeLocalListings(uid, value => { unsub(); resolve(value); }, reject); });
+test('fluxo local registra, encerra e exclui anuncio apenas pelo dono', async () => {
+  await createLocalListing(form, { uid: 'seller', emailVerified: true });
+  const [item] = await rows('seller');
+  assert.equal(item.quantityKg, 30);
+  assert.equal((await rows('other')).length, 1);
+  await assert.rejects(closeLocalListing(item.id, 'completed', 'other'));
+  await closeLocalListing(item.id, 'completed', 'seller');
+  assert.equal((await rows('other')).length, 0);
+  assert.equal((await rows('seller'))[0].status, 'completed');
+  await deleteLocalListing(item.id, 'seller');
+  assert.equal((await rows('seller')).length, 0);
+});

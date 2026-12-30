@@ -84,6 +84,30 @@ service cloud.firestore {
         && request.resource.data.fullName is string && request.resource.data.fullName.size() >= 5 && request.resource.data.fullName.size() <= 800 && request.resource.data.fullName.matches('^.+ .+$')
         && request.resource.data.createdAt == request.time;
     }
+    match /shrimpListings/{listingId} {
+      function verified() { return request.auth != null && request.auth.token.email_verified == true; }
+      function validListing() {
+        let d = request.resource.data;
+        return d.keys().hasAll(['ownerUid', 'kind', 'name', 'phone', 'city', 'state', 'quantityKg', 'weightG', 'details', 'status', 'createdAt', 'closedAt'])
+          && d.keys().hasOnly(['ownerUid', 'kind', 'name', 'phone', 'city', 'state', 'quantityKg', 'weightG', 'priceKg', 'details', 'status', 'createdAt', 'closedAt'])
+          && (d.get('priceKg', null) == null || (d.priceKg is number && d.priceKg > 0 && d.priceKg <= 10000))
+          && d.ownerUid is string && d.kind in ['sell', 'buy']
+          && d.name is string && d.name.size() > 0 && d.name.size() <= 100
+          && d.city is string && d.city.size() > 0 && d.city.size() <= 100
+          && d.state in ['AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO']
+          && d.phone is string && d.phone.matches('^[+][1-9][0-9]{7,14}$')
+          && d.quantityKg is number && d.quantityKg > 0 && d.quantityKg <= 10000000
+          && d.weightG is number && d.weightG > 0 && d.weightG <= 1000
+          && d.details is string && d.details.size() <= 500;
+      }
+      allow read: if verified() && (resource.data.status == 'open' || resource.data.ownerUid == request.auth.uid);
+      allow create: if verified() && validListing() && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.status == 'open' && request.resource.data.createdAt == request.time && request.resource.data.closedAt == null;
+      allow update: if verified() && resource.data.ownerUid == request.auth.uid && resource.data.status == 'open'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'closedAt'])
+        && request.resource.data.status in ['completed', 'cancelled'] && request.resource.data.closedAt == request.time;
+      allow delete: if verified() && (resource.data.ownerUid == request.auth.uid || admin());
+    }
     match /purchaseEvents/{eventId} {
       allow get: if admin() || (request.auth != null && (!exists(/databases/$(database)/documents/purchaseEvents/$(eventId)) || resource.data.uid == request.auth.uid));
       allow list: if admin();

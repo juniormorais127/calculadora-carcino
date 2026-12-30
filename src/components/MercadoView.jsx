@@ -10,7 +10,6 @@ import {
   Filter, 
   Sparkles, 
   Building2, 
-  CheckCircle2, 
   ChevronRight,
   ExternalLink,
   ShieldCheck,
@@ -19,6 +18,7 @@ import {
 } from "lucide-react";
 import { FABRICANTES_RACAO, VENDEDORES_POR_ESTADO, ANUNCIOS_PATROCINADORES } from "../data/fabricantesRacao.js";
 import CompanyLogo from "./CompanyLogo.jsx";
+import { canalConfigurado, linkWhatsApp, linkEmail } from "../services/suporteService.js";
 import { RANKING_CAMARAO, FONTE_RANKING_CAMARAO, posicaoProducao } from "../data/rankingCamarao.js";
 
 const ESTADOS_CADASTRADOS = new Set(VENDEDORES_POR_ESTADO.map(v => v.estado));
@@ -44,7 +44,7 @@ export default function MercadoView({ estadoInicial = "TODOS", marcaInicial = "T
     estado: "RN",
     tipo: "Ração"
   });
-  const [sucessoAnuncio, setSucessoAnuncio] = useState(false);
+  const [mensagemAnuncio, setMensagemAnuncio] = useState('');
 
   // Filtragem dos vendedores
   const vendedoresFiltrados = VENDEDORES_POR_ESTADO.filter(v => {
@@ -80,11 +80,18 @@ export default function MercadoView({ estadoInicial = "TODOS", marcaInicial = "T
 
   const handleSubmitAnuncio = (e) => {
     e.preventDefault();
-    setSucessoAnuncio(true);
-    setTimeout(() => {
-      setSucessoAnuncio(false);
-      setModalAnunciarAberto(false);
-    }, 2500);
+    const canal = canalConfigurado();
+    if (!canal.algum) {
+      setMensagemAnuncio('O canal comercial ainda n\u00e3o foi configurado. Nenhuma proposta foi enviada; os dados continuam no formul\u00e1rio.');
+      return;
+    }
+    const texto = `Proposta comercial - CarcinoGestao\nEmpresa: ${formAnuncio.empresa}\nResponsavel: ${formAnuncio.contato}\nWhatsApp: ${formAnuncio.whatsapp}\nEstado: ${formAnuncio.estado}\nSegmento: ${formAnuncio.tipo}`;
+    const url = canal.whatsapp ? linkWhatsApp(texto) : linkEmail(texto, 'Proposta comercial - CarcinoGestao');
+    if (canal.whatsapp) {
+      window.open(url, '_blank', 'noopener,noreferrer');
+      // The browser may return null when noopener is used; do not claim delivery.
+    } else window.location.href = url;
+    setMensagemAnuncio('Se a janela de contato abriu, confira e envie a proposta por lá.');
   };
 
   return (
@@ -402,7 +409,7 @@ export default function MercadoView({ estadoInicial = "TODOS", marcaInicial = "T
 
       {/* Modal de Anúncio / Cadastro de Empresa */}
       {modalAnunciarAberto && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div role="dialog" aria-modal="true" aria-label="Anunciar no CarcinoGestão" className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
           <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4 animate-in fade-in zoom-in-95 duration-150">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2">
@@ -410,20 +417,16 @@ export default function MercadoView({ estadoInicial = "TODOS", marcaInicial = "T
                 <h3 className="text-base font-bold text-slate-900">Anunciar no CarcinoGestão</h3>
               </div>
               <button
-                onClick={() => setModalAnunciarAberto(false)}
+                onClick={() => { setModalAnunciarAberto(false); setMensagemAnuncio(''); }}
+                aria-label="Fechar"
                 className="text-slate-400 hover:text-slate-600 font-bold text-sm p-1"
               >
                 ✕
               </button>
             </div>
 
-            {sucessoAnuncio ? (
-              <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-2xl text-center space-y-2">
-                <CheckCircle2 className="w-8 h-8 text-emerald-600 mx-auto" />
-                <p className="text-sm font-bold text-emerald-900">Solicitação enviada com sucesso!</p>
-                <p className="text-xs text-emerald-700">Nossa equipe comercial entrará em contato para liberar seu banner e cadastro de vendedores.</p>
-              </div>
-            ) : (
+            {!canalConfigurado().algum && !mensagemAnuncio && <p className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-950">O canal comercial ainda não foi configurado; o envio de propostas está indisponível.</p>}
+            {mensagemAnuncio && <p role="status" className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-950">{mensagemAnuncio}</p>}
               <form onSubmit={handleSubmitAnuncio} className="space-y-3.5">
                 <div>
                   <label className="text-xs font-bold text-slate-700 block mb-1">Nome da Empresa / Marca:</label>
@@ -505,7 +508,6 @@ export default function MercadoView({ estadoInicial = "TODOS", marcaInicial = "T
                   </button>
                 </div>
               </form>
-            )}
           </div>
         </div>
       )}
