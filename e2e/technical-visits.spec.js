@@ -124,6 +124,7 @@ test('tecnico registra visita, cliente aprova ajuste e notas privadas ficam fora
   await page.getByLabel('Nome da propriedade', { exact: true }).fill('Fazenda Sem Licenca');
   await page.getByRole('button', { name: 'Registrar visita e notificar produtor' }).click();
   await expect(page.getByLabel('Nome da propriedade', { exact: true })).toHaveValue('Fazenda Sem Licenca');
+  await page.getByLabel('Nome da propriedade', { exact: true }).focus();
   await page.getByRole('option', { name: /Fazenda Sem Licenca/ }).click();
   await expect(page.getByText(/Propriedade vinculada/)).toBeVisible();
   await expect(page.getByLabel('E-mail do produtor (opcional)')).toHaveValue('');

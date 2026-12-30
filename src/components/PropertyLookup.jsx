@@ -3,6 +3,7 @@ import { searchRegisteredProperties } from '../services/technicalVisits.js';
 
 export default function PropertyLookup({ value, recipientUid, onChange, onSelect, search = searchRegisteredProperties, className }) {
   const id = useId();
+  const [focusVersion, setFocusVersion] = useState(0);
   const [options, setOptions] = useState([]), [busy, setBusy] = useState(false), [error, setError] = useState(''), [searched, setSearched] = useState(false), [active, setActive] = useState(-1);
   useEffect(() => {
     let disposed = false;
@@ -15,11 +16,11 @@ export default function PropertyLookup({ value, recipientUid, onChange, onSelect
       finally { if (!disposed) setBusy(false); }
     }, 300);
     return () => { disposed = true; clearTimeout(timer); };
-  }, [value, recipientUid, search]);
+  }, [value, recipientUid, search, focusVersion]);
   function choose(item) { onSelect(item); setOptions([]); setActive(-1); }
   return <div className="space-y-2" onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setOptions([]); }}>
     <label htmlFor={id} className="block text-sm font-semibold">Nome da propriedade</label>
-    <input id={id} required maxLength={200} autoComplete="off" role="combobox" aria-autocomplete="list" aria-expanded={options.length > 0} aria-controls={`${id}-options`} aria-activedescendant={active >= 0 ? `${id}-${active}` : undefined} value={value} onChange={event => onChange(event.target.value)} className={className} placeholder="Digite pelo menos 2 letras para buscar" onKeyDown={event => {
+    <input id={id} required maxLength={200} autoComplete="off" role="combobox" aria-autocomplete="list" aria-expanded={options.length > 0} aria-controls={`${id}-options`} aria-activedescendant={active >= 0 ? `${id}-${active}` : undefined} value={value} onChange={event => onChange(event.target.value)} onFocus={() => setFocusVersion(version => version + 1)} className={className} placeholder="Digite pelo menos 2 letras para buscar" onKeyDown={event => {
       if (event.key === 'ArrowDown' && options.length) { event.preventDefault(); setActive(index => (index + 1) % options.length); }
       if (event.key === 'ArrowUp' && options.length) { event.preventDefault(); setActive(index => index <= 0 ? options.length - 1 : index - 1); }
       if (event.key === 'Enter' && active >= 0 && options[active]) { event.preventDefault(); choose(options[active]); }
