@@ -10,6 +10,7 @@ import BackupView from "./components/BackupView.jsx";
 import SanidadeView from "./components/SanidadeView.jsx";
 import MercadoView from "./components/MercadoView.jsx";
 import ShrimpMarket from "./components/ShrimpMarket.jsx";
+import FeedingView from "./components/FeedingView.jsx";
 import { seedInitialDataIfEmpty } from "./services/db.js";
 import useLocalProduction from './components/useLocalProduction.js';
 import { useAccount } from "./components/AccountProvider.jsx";
@@ -263,6 +264,8 @@ function ProductionApp() {
             {activeTab === "sanidade" && (
               <SanidadeView onNavigate={handleNavigate} />
             )}
+
+            {activeTab === "arracoamento" && <FeedingView viveiros={viveiros} onNavigate={handleNavigate} />}
 
             {activeTab === "camarao" && <ShrimpMarket onAccount={() => handleNavigate("conta")} />}
 

@@ -41,7 +41,46 @@ a { text-underline-offset: 3px; }
 .brand-mark { color: #e85e3f; }
 .carcino-app > main { padding-top: 0; }
 .app-header { box-shadow: 0 2px 8px rgb(7 59 50 / 3%); }
-.task-link { transition: border-color 160ms ease, background-color 160ms ease; }
+.task-link { transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease; }
+.task-link:focus-visible, .nav-action:focus-visible, .mobile-services button:focus-visible {
+  outline: 3px solid #218553;
+  outline-offset: 2px;
+}
+.task-icon, .task-arrow { transition: transform 180ms cubic-bezier(.16, 1, .3, 1), background-color 180ms ease; }
+@media (hover: hover) {
+  .task-link:hover .task-icon { background-color: #dbefe3; }
+  .task-link:hover .task-arrow { transform: translateX(3px); }
+}
+.nav-action { transition: color 150ms ease, background-color 150ms ease; }
+.mobile-services { transform-origin: bottom; animation: services-reveal 180ms cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes services-reveal {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+/* Operational dashboard: clear overview and quick access to daily work. */
+.production-heading {
+  margin-top: 1.25rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--color-emerald-200);
+  border-radius: 1.5rem;
+  background: linear-gradient(120deg, #edf7f1 0%, #f8fbf9 65%, #e7f4ee 100%);
+}
+.production-heading h2 { font-size: clamp(1.75rem, 2.8vw, 2.25rem); line-height: 1.15; }
+.production-heading p { color: var(--color-slate-700); }
+.production-actions button, .task-link, .nav-action, .mobile-nav-action {
+  transition: scale 150ms cubic-bezier(.22, 1, .36, 1), background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+.production-actions button:active, .task-link:active, .nav-action:active, .mobile-nav-action:active { scale: .98; transition-duration: 80ms; }
+.production-actions button:focus-visible, .mobile-nav-action:focus-visible, .more-services summary:focus-visible { outline: 3px solid var(--color-emerald-500); outline-offset: 3px; }
+.production-tasks { padding-top: .5rem; }
+.production-tasks .task-link { box-shadow: 0 2px 6px rgb(7 59 50 / 3%); }
+.production-tasks .task-link:hover { box-shadow: 0 6px 18px rgb(7 59 50 / 7%); }
+.more-services summary::marker { color: var(--color-emerald-700); }
+.desktop-navigation { row-gap: .35rem; }
+.mobile-nav-action[aria-current="page"] svg { stroke-width: 2.5; }
+@media (prefers-reduced-motion: reduce) {
+  .production-actions button:active, .task-link:active, .nav-action:active, .mobile-nav-action:active { scale: none; }
+}
 .production-metrics > div { border-color: #dce5e2; border-radius: 16px; box-shadow: none; }
 .production-metrics > div > .flex > div { background: #eff8f3; color: #07533c; box-shadow: none; }
 .production-metrics > div:nth-child(3) > .flex > div { background: #eff6ff; color: #1d4ed8; }
@@ -258,3 +297,87 @@ input, textarea { caret-color: #047857; }
 .nav-scroll::-webkit-scrollbar { height: 3px; }
 .nav-scroll::-webkit-scrollbar-track { background: transparent; }
 .nav-scroll::-webkit-scrollbar-thumb { background: #94a3b8; }
+
+
+/* CarcinoGestao: operacao clara, superficies profundas e resposta ao toque. */
+.carcino-app {
+  --cg-ink: #0a352e;
+  --cg-line: #d6e5e0;
+  --cg-shadow: 0 8px 26px rgb(10 53 46 / 6%);
+  background: #f3f7f6;
+}
+.carcino-app .app-header { box-shadow: 0 2px 14px rgb(10 53 46 / 6%); }
+.carcino-app .production-heading {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid #18574d;
+  background: linear-gradient(120deg, #0b3e36, #106052);
+  box-shadow: 0 14px 30px rgb(7 59 50 / 15%);
+}
+.carcino-app .production-heading::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  right: -3rem;
+  top: -5rem;
+  width: 18rem;
+  aspect-ratio: 1;
+  border: 1px solid rgb(196 236 220 / 18%);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2rem rgb(196 236 220 / 4%), 0 0 0 4rem rgb(196 236 220 / 3%);
+  pointer-events: none;
+}
+.carcino-app .production-heading h2 { color: #fff; }
+.carcino-app .production-heading p { color: #d5eee4; }
+.carcino-app .production-actions button:first-child { color: #073b32; background: #fff; }
+.carcino-app .production-actions button:last-child { color: #fff; background: #176858; border-color: #67a797; }
+.carcino-app .production-metrics > div {
+  border-color: var(--cg-line);
+  box-shadow: var(--cg-shadow);
+}
+.carcino-app .production-metrics > div > .flex > div,
+.carcino-app .task-icon { border: 1px solid #d7eae2; }
+.carcino-app .production-tasks .task-link {
+  border-color: var(--cg-line);
+  box-shadow: 0 4px 16px rgb(10 53 46 / 5%);
+}
+.carcino-app .production-tasks .task-link:hover { border-color: #75b59d; box-shadow: 0 8px 22px rgb(10 53 46 / 9%); }
+.carcino-app .desktop-navigation { border-radius: 0 0 1rem 1rem; padding-inline: .5rem; }
+.carcino-app .nav-action[aria-current="page"] { box-shadow: 0 3px 9px rgb(7 59 50 / 18%); }
+.carcino-app button:not(:disabled) { touch-action: manipulation; }
+.carcino-app :is(input:not([type=checkbox]):not([type=radio]):not([type=file]), select, textarea):focus-visible {
+  outline: 2px solid #218553;
+  outline-offset: 2px;
+}
+.carcino-app main :is(button, a) { -webkit-tap-highlight-color: transparent; }
+@media (max-width: 767px) {
+  .carcino-app .production-heading { padding: 1.35rem; border-radius: 1.25rem; }
+  .carcino-app .production-actions { width: 100%; }
+  .carcino-app .production-actions button { flex: 1 1 auto; }
+  .carcino-app .mobile-navigation {
+    left: .65rem;
+    right: .65rem;
+    bottom: max(.5rem, env(safe-area-inset-bottom));
+    border: 1px solid #d6e5e0;
+    border-radius: 1.3rem;
+    background: #fff;
+    box-shadow: 0 8px 30px rgb(10 53 46 / 18%);
+    padding-bottom: 0;
+  }
+  .carcino-app .mobile-services { border-radius: 1.25rem 1.25rem 0 0; }
+  .carcino-app .mobile-nav-action { position: relative; min-width: 0; }
+  .carcino-app .mobile-nav-action[aria-current="page"]::before {
+    content: '';
+    position: absolute;
+    top: .2rem;
+    width: 1.4rem;
+    height: 3px;
+    border-radius: 99px;
+    background: #218553;
+  }
+  .carcino-app .site-footer { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .carcino-app .mobile-services { animation: none; }
+}

@@ -153,13 +153,13 @@ export default function Dashboard({
 
   return (
     <div className="space-y-6 pb-20 md:pb-8">
-      <section className="production-heading flex flex-wrap items-end justify-between gap-4 pt-5">
+      <section className="production-heading flex flex-wrap items-end justify-between gap-5">
         <div><h2 className="text-3xl font-bold tracking-tight text-slate-900">Olá, {access?.fullName?.split(' ')[0] || 'produtor'}</h2><p className="mt-2 text-base text-emerald-900">Minha produção · {viveirosAtivos.length} viveiro(s) ativo(s)</p></div>
-        <div className="flex flex-wrap gap-2"><button onClick={handleCliqueBiometria} className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-emerald-800 px-5 py-3 font-semibold text-white hover:bg-emerald-900"><PlusCircle className="size-5"/>Registrar biometria</button><button onClick={handleCliqueAgua} className="flex min-h-12 items-center gap-2 rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 font-semibold text-blue-800"><Droplets className="size-5"/>Registrar água</button></div>
+        <div className="production-actions flex flex-wrap gap-2"><button onClick={handleCliqueBiometria} className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-emerald-800 px-5 py-3 font-semibold text-white hover:bg-emerald-900"><PlusCircle className="size-5"/>Registrar biometria</button><button onClick={handleCliqueAgua} className="flex min-h-12 items-center gap-2 rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 font-semibold text-blue-800"><Droplets className="size-5"/>Registrar água</button></div>
       </section>
 
       {/* KPI Grid de Telemetria Zootécnica */}
-      <div className="production-metrics grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+      <div aria-label="Indicadores da produ??o" className="production-metrics grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
         {/* Card 1: Biomassa Estimada */}
         <div className="bg-white border border-emerald-200/90 hover:border-emerald-400 card-hover-lift rounded-3xl p-4 sm:p-5 shadow-xs hover:shadow-lg hover:shadow-emerald-900/10 flex flex-col justify-between group">
           <div className="flex items-center justify-between">
