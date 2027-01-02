@@ -11,6 +11,7 @@ import SanidadeView from "./components/SanidadeView.jsx";
 import MercadoView from "./components/MercadoView.jsx";
 import ShrimpMarket from "./components/ShrimpMarket.jsx";
 import FeedingView from "./components/FeedingView.jsx";
+import MaresView from "./components/MaresView.jsx";
 import { seedInitialDataIfEmpty } from "./services/db.js";
 import useLocalProduction from './components/useLocalProduction.js';
 import { useAccount } from "./components/AccountProvider.jsx";
@@ -192,6 +193,7 @@ function ProductionApp() {
           </div>
         ) : (
           <ScreenBoundary key={activeTab}>
+            <div className="screen-enter">
             {activeTab === "conta" && <AccountView onVisits={() => handleNavigate('visitas')} />}
             {activeTab === 'visitas' && (technician ? <TechnicianWorkspace onReload={loadData} onDirtyChange={setTechnicalDirty} /> : <TechnicalVisitsView onReload={loadData} />)}
             {activeTab === "dashboard" && (
@@ -252,6 +254,8 @@ function ProductionApp() {
               />
             )}
 
+            {activeTab === "mares" && <MaresView />}
+
             {activeTab === "calculadoras" && (
               <CalculadorasHub
                 viveiros={viveiros}
@@ -284,6 +288,7 @@ function ProductionApp() {
                 onReload={loadData}
               />
             )}
+            </div>
           </ScreenBoundary>
         )}
       </main>

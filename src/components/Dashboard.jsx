@@ -1,5 +1,7 @@
-import React, { useState } from "react";
+import React, { lazy, Suspense, useState } from "react";
 import ProductionTasks from "./ProductionTasks.jsx";
+import { MareHoje } from "./MaresView.jsx";
+import ScreenBoundary from "./ScreenBoundary.jsx";
 import GrowthOverview from "./GrowthOverview.jsx";
 import { useAccount } from "./AccountProvider.jsx";
 import { 
@@ -15,6 +17,8 @@ import { ShrimpGroupIcon, FeedPelletsIcon, EarthenPondIcon } from "./icons/Custo
 import ModalAvisoViveiroObrigatorio from "./ModalAvisoViveiroObrigatorio.jsx";
 import { calculateDailyFeed, calculateToxicAmmonia } from "../services/calculatorService.js";
 import { avaliarQualidadeAgua, NIVEIS } from "../services/qualidadeAguaService.js";
+
+const CamaraoVitrine = lazy(() => import("./shrimp3d/CamaraoVitrine.jsx"));
 
 export default function Dashboard({ 
   viveiros = [], 
@@ -152,11 +156,14 @@ export default function Dashboard({
   };
 
   return (
-    <div className="space-y-6 pb-20 md:pb-8">
-      <section className="production-heading flex flex-wrap items-end justify-between gap-5">
-        <div><h2 className="text-3xl font-bold tracking-tight text-slate-900">Olá, {access?.fullName?.split(' ')[0] || 'produtor'}</h2><p className="mt-2 text-base text-emerald-900">Minha produção · {viveirosAtivos.length} viveiro(s) ativo(s)</p></div>
-        <div className="production-actions flex flex-wrap gap-2"><button onClick={handleCliqueBiometria} className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-emerald-800 px-5 py-3 font-semibold text-white hover:bg-emerald-900"><PlusCircle className="size-5"/>Registrar biometria</button><button onClick={handleCliqueAgua} className="flex min-h-12 items-center gap-2 rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 font-semibold text-blue-800"><Droplets className="size-5"/>Registrar água</button></div>
+    <div className="space-y-3 pb-20 md:pb-8">
+      <section className="production-heading flex flex-wrap items-center justify-between gap-3">
+        <div><h2 className="text-3xl font-bold tracking-tight text-slate-900">Olá, {access?.fullName?.split(' ')[0] || 'produtor'}</h2><p className="mt-0.5 text-sm text-emerald-900">Minha produção · {viveirosAtivos.length} viveiro(s) ativo(s)</p></div>
+        <ScreenBoundary><Suspense fallback={<span className="camarao-vitrine" />}><CamaraoVitrine /></Suspense></ScreenBoundary>
+        <div className="production-actions grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto"><button onClick={handleCliqueBiometria} className="flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-emerald-800 px-3 text-sm font-semibold text-white hover:bg-emerald-900"><PlusCircle className="size-5"/>Registrar biometria</button><button onClick={handleCliqueAgua} className="flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-blue-200 bg-blue-50 px-3 text-sm font-semibold text-blue-800"><Droplets className="size-5"/>Registrar água</button></div>
       </section>
+
+      <MareHoje onAbrir={() => onNavigate("mares")} />
 
       {/* KPI Grid de Telemetria Zootécnica */}
       <div aria-label="Indicadores da produ??o" className="production-metrics grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">

@@ -37,3 +37,17 @@ test('guia de doenças exibe foto clínica e fonte ABCC ao clicar na doença, co
   await page.getByRole('button', { name: 'Fechar visualização' }).click();
   await expect(modal).not.toBeVisible();
 });
+
+test('guia de doenças mostra o camarão em 3D com sinais e comparação com o sadio', async ({ page }) => {
+  await page.goto('./');
+  const nav = page.getByRole('navigation', { name: 'Navegação principal' }).filter({ visible: true });
+  await nav.getByRole('button', { name: 'Sanidade & BPM', exact: true }).click();
+
+  await expect(page.getByRole('img', { name: /Modelo 3D de camarão com Síndrome da Mancha Branca/ })).toBeVisible({ timeout: 30000 });
+  await page.getByRole('button', { name: 'Sinal 2 no modelo: Corpo avermelhado' }).click();
+  await expect(page.getByText(/tom rosado ou vermelho/)).toBeVisible();
+  await expect(page.getByText('Confirmação em laboratório:')).toBeVisible();
+
+  await page.getByRole('button', { name: 'Sadio', exact: true }).click();
+  await expect(page.getByRole('img', { name: /Modelo 3D de camarão sadio/ })).toBeVisible();
+});

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { 
   ShieldAlert, 
   CheckSquare, 
@@ -22,6 +22,10 @@ import { DOENCAS_CAMARAO, BOAS_PRATICAS_ABCC } from "../data/carcinoData.js";
 import { DADOS_PROBIOTICOS_SOLO } from "../data/probioticosSolo.js";
 import { loadChecklist, saveChecklist } from "../services/checklistService.js";
 import { useDatabase } from './AccountProvider.jsx';
+import { IDENTIFICACAO_DOENCAS } from "../data/identificacaoDoencas.js";
+import ScreenBoundary from "./ScreenBoundary.jsx";
+
+const Shrimp3D = lazy(() => import("./shrimp3d/Shrimp3D.jsx"));
 
 const formatImgUrl = (path) => {
   if (!path) return "";
@@ -187,6 +191,7 @@ export default function SanidadeView({ onNavigate }) {
           <div className="space-y-3.5">
             {doencasFiltradas.map((doenca) => {
               const isExpanded = expandedDoencaId === doenca.id;
+              const identificacao = IDENTIFICACAO_DOENCAS[doenca.id];
 
               return (
                 <div
@@ -253,6 +258,34 @@ export default function SanidadeView({ onNavigate }) {
                         <span className="font-bold text-amber-700 block mb-0.5">Período Crítico de Risco:</span>
                         <p className="text-slate-700">{doenca.periodoCritico}</p>
                       </div>
+
+                      {identificacao && (
+                        <>
+                          <ScreenBoundary>
+                            <Suspense fallback={<p role="status" className="p-3 text-xs text-slate-600">Carregando o camarão em 3D...</p>}>
+                              <Shrimp3D doencaId={doenca.id} nome={doenca.nome} sinais={identificacao.sinais} />
+                            </Suspense>
+                          </ScreenBoundary>
+
+                          <div className="rounded-2xl border border-slate-200 p-4 space-y-3 text-xs">
+                            <h4 className="font-bold uppercase tracking-wider text-slate-800">Como é identificado</h4>
+                            <div>
+                              <span className="font-bold text-slate-900 block mb-1">Fatores que favorecem:</span>
+                              <ul className="list-disc pl-4 space-y-0.5 text-slate-700">
+                                {identificacao.fatores.map(fator => <li key={fator}>{fator}</li>)}
+                              </ul>
+                            </div>
+                            <p className="text-slate-700 leading-relaxed">
+                              <strong className="text-slate-900">Confirmação em laboratório: </strong>
+                              {identificacao.confirmacao}
+                            </p>
+                            <p className="text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-2.5 leading-relaxed">
+                              <strong>Não confundir: </strong>
+                              {identificacao.naoConfundir}
+                            </p>
+                          </div>
+                        </>
+                      )}
 
                       {/* Registro Fotográfico e Fonte Oficial */}
                       {doenca.imagem && (

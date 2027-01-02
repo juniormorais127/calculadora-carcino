@@ -22,9 +22,13 @@ colors:
 
 Modo Operate: produtores e técnicos usam o aplicativo à beira dos viveiros, inclusive sob luz solar. A base clara, os controles familiares e os textos legíveis têm prioridade. Referência aprovada: primeiro modelo “Claro e simples”, com menus por tarefas. Verde, azul, amarelo e branco remetem às cores de Sergipe e têm funções consistentes; a marca é o camarão coral vetorial, sem bloco verde atrás.
 
+## Identidade do camarão e movimento
+
+A pedido do dono do produto, a cor de ação é o coral do camarão: `#b93a1e` (texto branco, contraste acima de 4,5:1), `#8f2a14` no estado ativo, `#e85e3f` apenas em detalhes e `#fdeee9` em superfícies. Vale para botões principais, menus e saudação; verde continua indicando estado adequado, azul informação e amarelo pendência. Os menus têm movimento curto (entrada, elevação e “rabanada” do ícone), nunca contínuo, e desligado com “reduzir movimento”.
+
 ## Componentes e tipografia
 
-Fonte nativa Segoe UI/system-ui, sem dependência de fonte remota para abrir. Títulos de 24–32 px, textos principais de 14–16 px, números tabulares. Alvos de toque de pelo menos 44 px. Painéis brancos com borda suave, raios de 12–16 px e sombra discreta quando necessária. Botões principais verdes com texto branco; informações e gráficos azuis; pendências amarelas. Vermelho continua reservado a erros, exclusões e alertas críticos.
+Fonte nativa Segoe UI/system-ui, sem dependência de fonte remota para abrir. Títulos de 24–32 px, textos principais de 14–16 px, números tabulares. Alvos de toque de pelo menos 44 px. Painéis brancos com borda suave, raios de 12–16 px e sombra discreta quando necessária. Botões principais coral com texto branco; informações e gráficos azuis; pendências amarelas. Vermelho continua reservado a erros, exclusões e alertas críticos.
 
 Cabeçalho branco com marca coral, nome e ajuda. Sem animações decorativas contínuas no aplicativo. Foco, seleção, cursor de texto e controles nativos acompanham a paleta. Fotografias exibidas devem corresponder aos registros reais; não substituir propriedades por imagens fictícias das prévias.
 

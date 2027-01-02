@@ -59,24 +59,26 @@ a { text-underline-offset: 3px; }
 }
 /* Operational dashboard: clear overview and quick access to daily work. */
 .production-heading {
-  margin-top: 1.25rem;
-  padding: clamp(1.25rem, 3vw, 2rem);
+  margin-top: .5rem;
+  padding: .875rem 1.25rem;
   border: 1px solid var(--color-emerald-200);
   border-radius: 1.5rem;
   background: linear-gradient(120deg, #edf7f1 0%, #f8fbf9 65%, #e7f4ee 100%);
 }
-.production-heading h2 { font-size: clamp(1.75rem, 2.8vw, 2.25rem); line-height: 1.15; }
+.production-heading h2 { font-size: 1.375rem; line-height: 1.2; }
 .production-heading p { color: var(--color-slate-700); }
 .production-actions button, .task-link, .nav-action, .mobile-nav-action {
   transition: scale 150ms cubic-bezier(.22, 1, .36, 1), background-color 160ms ease, border-color 160ms ease, color 160ms ease;
 }
 .production-actions button:active, .task-link:active, .nav-action:active, .mobile-nav-action:active { scale: .98; transition-duration: 80ms; }
 .production-actions button:focus-visible, .mobile-nav-action:focus-visible, .more-services summary:focus-visible { outline: 3px solid var(--color-emerald-500); outline-offset: 3px; }
-.production-tasks { padding-top: .5rem; }
 .production-tasks .task-link { box-shadow: 0 2px 6px rgb(7 59 50 / 3%); }
 .production-tasks .task-link:hover { box-shadow: 0 6px 18px rgb(7 59 50 / 7%); }
 .more-services summary::marker { color: var(--color-emerald-700); }
-.desktop-navigation { row-gap: .35rem; }
+.desktop-navigation { row-gap: .25rem; }
+.production-metrics > div { padding: .75rem 1rem; }
+.production-metrics > div > .mt-3 { margin-top: .25rem; }
+.production-metrics .text-2xl { font-size: 1.375rem; line-height: 1.75rem; }
 .mobile-nav-action[aria-current="page"] svg { stroke-width: 2.5; }
 @media (prefers-reduced-motion: reduce) {
   .production-actions button:active, .task-link:active, .nav-action:active, .mobile-nav-action:active { scale: none; }
@@ -352,7 +354,7 @@ input, textarea { caret-color: #047857; }
 }
 .carcino-app main :is(button, a) { -webkit-tap-highlight-color: transparent; }
 @media (max-width: 767px) {
-  .carcino-app .production-heading { padding: 1.35rem; border-radius: 1.25rem; }
+  .carcino-app .production-heading { padding: .875rem; border-radius: 1.25rem; }
   .carcino-app .production-actions { width: 100%; }
   .carcino-app .production-actions button { flex: 1 1 auto; }
   .carcino-app .mobile-navigation {
@@ -380,4 +382,105 @@ input, textarea { caret-color: #047857; }
 }
 @media (prefers-reduced-motion: reduce) {
   .carcino-app .mobile-services { animation: none; }
+}
+
+/* Identidade do camarão: coral da casca sobre verde-mar. Movimento curto, só na
+   entrada e na interação, e desligado para quem pede menos movimento. */
+.carcino-app, .carcino-auth {
+  --camarao: #b93a1e;
+  --camarao-escuro: #8f2a14;
+  --camarao-vivo: #e85e3f;
+  --camarao-claro: #fdeee9;
+  --camarao-linha: #f3d3c8;
+}
+.carcino-app, .carcino-auth { background: #fbf6f4; }
+.carcino-app :is(button, a).bg-emerald-800, .carcino-app :is(button, a).bg-emerald-700, .carcino-app :is(button, a).bg-emerald-600,
+.carcino-auth button.bg-emerald-800, .carcino-auth button.bg-emerald-700, .carcino-auth button.bg-emerald-600 { background-color: var(--camarao); color: #fff; }
+.carcino-app :is(button, a).bg-emerald-800:hover, .carcino-app :is(button, a).bg-emerald-700:hover, .carcino-app :is(button, a).bg-emerald-600:hover { background-color: var(--camarao-escuro); }
+
+.carcino-app .app-header { border-bottom: 3px solid transparent; border-image: linear-gradient(90deg, var(--camarao-escuro), var(--camarao-vivo), #f6a58b, #106052) 1; }
+.carcino-app .brand-mark svg { transition: transform 300ms cubic-bezier(.34, 1.56, .64, 1); }
+.carcino-app .app-header:hover .brand-mark svg { transform: rotate(-14deg) scale(1.12); }
+
+.carcino-app .desktop-navigation { border-color: var(--camarao-linha); }
+.carcino-app .nav-action { animation: descer 320ms ease backwards; }
+.carcino-app .nav-action:hover { background: var(--camarao-claro); color: var(--camarao-escuro); translate: 0 -2px; }
+.carcino-app .nav-action[aria-current="page"] { background: linear-gradient(135deg, var(--camarao), var(--camarao-escuro)); color: #fff; box-shadow: 0 4px 12px rgb(185 58 30 / 30%); }
+.carcino-app .nav-action svg, .carcino-app .mobile-nav-action svg, .carcino-app .task-icon svg { transform-origin: 50% 70%; }
+.carcino-app :is(.nav-action, .task-link, .mobile-services button):hover svg:first-of-type,
+.carcino-app .nav-action[aria-current="page"] svg { animation: rabanada 500ms ease; }
+
+.carcino-app .production-heading { border-color: var(--camarao-escuro); background: linear-gradient(120deg, #7c2412 0%, #b93a1e 55%, #cf4c2d 100%); box-shadow: 0 10px 24px rgb(143 42 20 / 22%); }
+.carcino-app .production-heading::after { border-color: rgb(255 226 214 / 28%); box-shadow: 0 0 0 2rem rgb(255 226 214 / 8%), 0 0 0 4rem rgb(255 226 214 / 5%); }
+.carcino-app .production-heading p { color: #ffe9e2; }
+.carcino-app .production-actions button:first-child { color: var(--camarao-escuro); background: #fff; }
+.carcino-app .production-actions button:last-child { color: #fff; background: rgb(0 0 0 / 18%); border-color: rgb(255 255 255 / 55%); }
+
+.carcino-app .task-icon { background: linear-gradient(140deg, #fff1ec, #fbd9ce); border-color: var(--camarao-linha); color: var(--camarao); }
+.carcino-app .task-link:hover .task-icon { background: var(--camarao); color: #fff; }
+.carcino-app .production-tasks .task-link { border-color: var(--camarao-linha); animation: subir 380ms ease backwards; }
+.carcino-app .production-tasks .task-link:hover { border-color: var(--camarao-vivo); box-shadow: 0 10px 22px rgb(185 58 30 / 16%); translate: 0 -3px; }
+.carcino-app .more-services { border-color: var(--camarao-linha); }
+.carcino-app .more-services summary { color: var(--camarao-escuro); }
+.carcino-app .production-metrics > div { border-color: var(--camarao-linha); border-top: 3px solid var(--camarao-vivo); animation: subir 380ms ease backwards; }
+
+.carcino-app :is(.nav-action, .task-link):nth-child(2) { animation-delay: 30ms; }
+.carcino-app :is(.nav-action, .task-link):nth-child(3) { animation-delay: 60ms; }
+.carcino-app :is(.nav-action, .task-link):nth-child(4) { animation-delay: 90ms; }
+.carcino-app :is(.nav-action, .task-link):nth-child(5) { animation-delay: 120ms; }
+.carcino-app :is(.nav-action, .task-link):nth-child(6) { animation-delay: 150ms; }
+.carcino-app .nav-action:nth-child(n+7) { animation-delay: 180ms; }
+
+.carcino-app .mobile-nav-action { color: #5c504c; }
+.carcino-app .mobile-nav-action:is([aria-current="page"], [aria-expanded="true"]) { color: var(--camarao); }
+.carcino-app .mobile-nav-action:is([aria-current="page"], [aria-expanded="true"]) svg { animation: pulo 420ms cubic-bezier(.34, 1.56, .64, 1); }
+.carcino-app .mobile-nav-action[aria-current="page"]::before { background: var(--camarao-vivo); }
+.carcino-app .mobile-services button { border-color: var(--camarao-linha); color: #4a1d12; animation: subir 280ms ease backwards; }
+.carcino-app .mobile-services button svg { color: var(--camarao); }
+.carcino-app .mobile-services button:nth-child(2n) { animation-delay: 40ms; }
+.carcino-app .mobile-services button:nth-child(n+5) { animation-delay: 80ms; }
+.carcino-app .mobile-services button:nth-child(n+9) { animation-delay: 120ms; }
+
+.carcino-app .screen-enter { animation: subir 260ms ease backwards; }
+
+@keyframes descer { from { opacity: 0; transform: translateY(-8px); } }
+@keyframes subir { from { opacity: 0; transform: translateY(10px); } }
+@keyframes pulo { 40% { transform: translateY(-6px) scale(1.15); } }
+/* O golpe de cauda do camarão */
+@keyframes rabanada { 25% { transform: rotate(-18deg) scale(1.12); } 55% { transform: rotate(12deg); } 80% { transform: rotate(-5deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .carcino-app *, .carcino-app *::before, .carcino-app *::after { animation: none !important; translate: none !important; }
+}
+
+/* Relevo 3D: peças com espessura, que inclinam com o mouse e afundam ao toque */
+.carcino-app .production-tasks .task-link {
+  transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 120ms ease-out, translate 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+  background: linear-gradient(180deg, #fff 55%, #fff6f3);
+  box-shadow: 0 4px 0 #ebbcae, 0 10px 18px rgb(143 42 20 / 12%);
+}
+.carcino-app .production-tasks .task-link:hover { box-shadow: 0 7px 0 #e0a391, 0 18px 28px rgb(143 42 20 / 18%); }
+.carcino-app .production-tasks .task-link:active { translate: 0 3px; box-shadow: 0 1px 0 #ebbcae, 0 3px 8px rgb(143 42 20 / 14%); }
+.carcino-app .task-icon, .carcino-app .task-link:hover .task-icon {
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  background: radial-gradient(circle at 32% 26%, #ffb39c 0, #e85e3f 32%, #b93a1e 68%, #741f0d 100%);
+  box-shadow: 0 4px 8px rgb(116 31 13 / 35%), inset 0 -3px 6px rgb(0 0 0 / 22%);
+  transform: translateZ(12px);
+}
+.carcino-app .mobile-services button { box-shadow: 0 3px 0 #ebbcae; animation-name: virar; }
+.carcino-app .mobile-services button:active { translate: 0 2px; box-shadow: 0 1px 0 #ebbcae; }
+.carcino-app .nav-action[aria-current="page"] { box-shadow: 0 3px 0 #5f190a, 0 6px 14px rgb(185 58 30 / 30%); }
+@keyframes virar { from { opacity: 0; transform: perspective(500px) rotateX(-70deg); } }
+
+.carcino-app .camarao-vitrine { display: block; width: 13rem; height: 5.5rem; margin: -.75rem 0 -.75rem auto; }
+@media (max-width: 767px) {
+  .carcino-app .camarao-vitrine { position: absolute; right: .25rem; top: .35rem; width: 8.5rem; height: 4.25rem; margin: 0; }
+  .carcino-app .production-heading > div:first-child { max-width: calc(100% - 7.5rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .carcino-app .production-tasks .task-link { transform: none; }
 }
